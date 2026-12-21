@@ -1,0 +1,25 @@
+import express from "express";
+import { AppDataSource } from "./data-source";
+import { errorHandler } from "./middlewares/errorHandler.middleware";
+import categoryRouter from "./routes/category.route";
+import customerRouter from "./routes/customer.route";
+import productRouter from "./routes/product.route";
+import tagRouter from "./routes/tag.route";
+
+const app = express();
+const port = 8765;
+
+const main = async () => {
+	await AppDataSource.initialize();
+	app.use(express.json());
+
+	app.use("/product", productRouter);
+	app.use("/category", categoryRouter);
+	app.use("/tag", tagRouter);
+	app.use("/customer", customerRouter);
+
+	app.use(errorHandler);
+	app.listen(port, () => console.log("Server listening on 8765..."));
+};
+
+main();
