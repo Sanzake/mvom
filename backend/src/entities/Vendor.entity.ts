@@ -19,8 +19,8 @@ export class Vendor {
 	@Column({ length: 50 })
 	name: string;
 
-	@Column({ length: 15 })
-	phone: string;
+	@Column({ length: 50 })
+	email: string;
 
 	@OneToMany(
 		() => Product,

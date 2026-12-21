@@ -8,6 +8,7 @@ import { Order } from "./entities/Order.entity";
 import { Product } from "./entities/Product.entity";
 import { Review } from "./entities/Review.entity";
 import { Tag } from "./entities/Tag.entity";
+import { User } from "./entities/User.entity";
 import { Vendor } from "./entities/Vendor.entity";
 
 export const AppDataSource = new DataSource({
@@ -30,6 +31,7 @@ export const AppDataSource = new DataSource({
 		Coupon,
 		Address,
 		Tag,
+		User,
 	],
 	migrations: [],
 	subscribers: [],

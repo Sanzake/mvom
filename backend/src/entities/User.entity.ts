@@ -30,13 +30,13 @@ export class User {
 		() => Customer,
 		(customer) => customer.user,
 	)
-	customer: Customer;
+	customer: Customer | null;
 
 	@OneToOne(
 		() => Vendor,
 		(vendor) => vendor.user,
 	)
-	vendor: Vendor;
+	vendor: Vendor | null;
 
 	@CreateDateColumn()
 	createdAt: Date;
