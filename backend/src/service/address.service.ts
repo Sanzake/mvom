@@ -1,8 +1,8 @@
 import type { InsertResult } from "typeorm";
 import type { UpdateResult } from "typeorm/browser";
-import type { Address } from "../../shared/types/address/address.type";
-import type { CreateAddressBody } from "../../shared/types/address/createAddressBody.type";
-import type { Customer } from "../../shared/types/customer/customer.type";
+import type { Address } from "../../../shared/types/address/address.type";
+import type { CreateAddressBody } from "../../../shared/types/address/createAddressBody.type";
+import type { Customer } from "../../../shared/types/customer/customer.type";
 import addressRepository from "../repository/address.repository";
 
 const insertAddress = (

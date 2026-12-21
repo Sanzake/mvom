@@ -1,9 +1,9 @@
 import { type Request, type Response, Router } from "express";
-import type { CustomerIdReqParams } from "../../shared/types/customer/CustomerIdReqParams.type";
-import type { CreateOrderReqBody } from "../../shared/types/order/createOrder.type";
-import type { GetOrderResBody } from "../../shared/types/order/getOrder.type";
-import type { GetOrdersByCustomerResBody } from "../../shared/types/order/getOrdersByCustomer.type";
-import type { OrderIdReqParams } from "../../shared/types/order/OrderIdReqParams.type";
+import type { CustomerIdReqParams } from "../../../shared/types/customer/CustomerIdReqParams.type";
+import type { CreateOrderReqBody } from "../../../shared/types/order/createOrder.type";
+import type { GetOrderResBody } from "../../../shared/types/order/getOrder.type";
+import type { GetOrdersByCustomerResBody } from "../../../shared/types/order/getOrdersByCustomer.type";
+import type { OrderIdReqParams } from "../../../shared/types/order/OrderIdReqParams.type";
 import { AppError } from "../config/appError.config";
 import customerService from "../service/customer.service";
 import orderService from "../service/order.service";
@@ -33,10 +33,7 @@ orderRouter.post(
 
 orderRouter.get(
 	"/:orderId",
-	async (
-		req: Request<OrderIdReqParams>,
-		res: Response<GetOrderResBody>,
-	) => {
+	async (req: Request<OrderIdReqParams>, res: Response<GetOrderResBody>) => {
 		const { customerId, orderId } = req.params;
 
 		const customer = await customerService.getCustomerById(Number(customerId));
@@ -84,10 +81,7 @@ orderRouter.get(
 
 orderRouter.patch(
 	"/:orderId",
-	async (
-		req: Request<OrderIdReqParams>,
-		res: Response,
-	) => {
+	async (req: Request<OrderIdReqParams>, res: Response) => {
 		const { customerId, orderId } = req.params;
 
 		const customer = await customerService.getCustomerById(Number(customerId));

@@ -1,4 +1,4 @@
-import type { Tag } from "../../shared/types/tag/tag.type";
+import type { Tag } from "../../../shared/types/tag/tag.type";
 import tagRepository from "../repository/tag.repository";
 
 const getTagByName = (tagName: string): Promise<Tag | null> =>

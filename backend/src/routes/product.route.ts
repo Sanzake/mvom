@@ -1,16 +1,16 @@
 import { type Request, type Response, Router } from "express";
-import type { CreateProductReqBody } from "../../shared/types/product/createProduct.type";
-import type { DeleteProductReqBody } from "../../shared/types/product/deleteProduct.type";
-import type { GetProductByIdResBody } from "../../shared/types/product/getProductById.type";
-import type { GetProductsResBody } from "../../shared/types/product/getProducts.type";
+import type { CreateProductReqBody } from "../../../shared/types/product/createProduct.type";
+import type { DeleteProductReqBody } from "../../../shared/types/product/deleteProduct.type";
+import type { GetProductByIdResBody } from "../../../shared/types/product/getProductById.type";
+import type { GetProductsResBody } from "../../../shared/types/product/getProducts.type";
 import type {
 	GetProductsByFilterReqQuery,
 	GetProductsByFilterResBody,
-} from "../../shared/types/product/getProductsByFilter.type";
-import type { Product } from "../../shared/types/product/product.type";
-import type { ProductIdReqParams } from "../../shared/types/product/productIdReqParams.type";
-import type { UpdateProductReqBody } from "../../shared/types/product/updateProduct.type";
-import type { Vendor } from "../../shared/types/vendor/vendor.type";
+} from "../../../shared/types/product/getProductsByFilter.type";
+import type { Product } from "../../../shared/types/product/product.type";
+import type { ProductIdReqParams } from "../../../shared/types/product/productIdReqParams.type";
+import type { UpdateProductReqBody } from "../../../shared/types/product/updateProduct.type";
+import type { Vendor } from "../../../shared/types/vendor/vendor.type";
 import { AppError } from "../config/appError.config";
 import { validate } from "../middlewares/validate.middleware";
 import { validateVendor } from "../middlewares/validateVendor.middleware";

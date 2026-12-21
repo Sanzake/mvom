@@ -11,7 +11,7 @@ import {
 	OneToMany,
 	PrimaryGeneratedColumn,
 } from "typeorm";
-import { ProductCategory } from "../../shared/enum/productCategory.enum";
+import { ProductCategory } from "../../../shared/enum/productCategory.enum";
 import { Order } from "./Order.entity";
 import { Review } from "./Review.entity";
 import { Tag } from "./Tag.entity";

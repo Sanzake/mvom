@@ -1,9 +1,9 @@
 import { type Request, type Response, Router } from "express";
-import type { AddressIdReqParams } from "../../shared/types/address/addressIdReqParams.type";
-import type { CreateAddressReqBody } from "../../shared/types/address/createAddress.type";
-import type { GetAddressByCustomerResBody } from "../../shared/types/address/getAddressesByCustomer.type";
-import type { UpdateAddressReqBody } from "../../shared/types/address/updateAddress.type";
-import type { CustomerIdReqParams } from "../../shared/types/customer/CustomerIdReqParams.type";
+import type { AddressIdReqParams } from "../../../shared/types/address/addressIdReqParams.type";
+import type { CreateAddressReqBody } from "../../../shared/types/address/createAddress.type";
+import type { GetAddressByCustomerResBody } from "../../../shared/types/address/getAddressesByCustomer.type";
+import type { UpdateAddressReqBody } from "../../../shared/types/address/updateAddress.type";
+import type { CustomerIdReqParams } from "../../../shared/types/customer/CustomerIdReqParams.type";
 import { AppError } from "../config/appError.config";
 import { validate } from "../middlewares/validate.middleware";
 import {

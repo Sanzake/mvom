@@ -8,7 +8,7 @@ import {
 	ManyToOne,
 	PrimaryGeneratedColumn,
 } from "typeorm";
-import { OrderStatus } from "../../shared/enum/orderStatus.enum";
+import { OrderStatus } from "../../../shared/enum/orderStatus.enum";
 import { Customer } from "./Customer.entity";
 import { Product } from "./Product.entity";
 

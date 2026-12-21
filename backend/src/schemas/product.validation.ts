@@ -1,6 +1,6 @@
 import type { JSONSchemaType } from "ajv";
-import { ProductCategory } from "../../shared/enum/productCategory.enum";
-import type { UpdateProductReqBody } from "../../shared/types/product/updateProduct.type";
+import { ProductCategory } from "../../../shared/enum/productCategory.enum";
+import type { UpdateProductReqBody } from "../../../shared/types/product/updateProduct.type";
 
 export const updateProductBodySchema: JSONSchemaType<UpdateProductReqBody> = {
 	type: "object",

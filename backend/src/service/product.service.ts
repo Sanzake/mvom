@@ -1,9 +1,9 @@
 import { In, type InsertResult, type UpdateResult } from "typeorm";
-import type { ProductCategory } from "../../shared/enum/productCategory.enum";
-import type { PartialProduct } from "../../shared/types/product/partialProduct.type";
-import type { Product } from "../../shared/types/product/product.type";
-import type { UpdateProductBody } from "../../shared/types/product/updateProductBody.type";
-import type { Vendor } from "../../shared/types/vendor/vendor.type";
+import type { ProductCategory } from "../../../shared/enum/productCategory.enum";
+import type { PartialProduct } from "../../../shared/types/product/partialProduct.type";
+import type { Product } from "../../../shared/types/product/product.type";
+import type { UpdateProductBody } from "../../../shared/types/product/updateProductBody.type";
+import type { Vendor } from "../../../shared/types/vendor/vendor.type";
 import productRepository from "../repository/product.repository";
 
 const getAll = (): Promise<Product[]> => productRepository.find();

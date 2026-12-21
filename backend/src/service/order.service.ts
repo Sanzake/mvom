@@ -1,5 +1,5 @@
-import { OrderStatus } from "../../shared/enum/orderStatus.enum";
-import type { Order } from "../..//shared/types/order/order.type";
+import { OrderStatus } from "../../../shared/enum/orderStatus.enum";
+import type { Order } from "../../../shared/types/order/order.type";
 import type { Customer } from "../entities/Customer.entity";
 import type { Product } from "../entities/Product.entity";
 import orderRepository from "../repository/order.repository";

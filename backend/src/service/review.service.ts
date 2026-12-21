@@ -1,6 +1,6 @@
 import type { InsertResult } from "typeorm";
 import type { UpdateResult } from "typeorm/browser";
-import type { Review } from "../../shared/types/review/review.type";
+import type { Review } from "../../../shared/types/review/review.type";
 import reviewRepository from "../repository/review.repository";
 
 const create = (

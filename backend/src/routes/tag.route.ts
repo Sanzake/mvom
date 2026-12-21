@@ -1,6 +1,6 @@
 import { type Request, type Response, Router } from "express";
-import type { CreateTagReqBody } from "../../shared/types/tag/createTag.type";
-import type { GetTagsResBody } from "../../shared/types/tag/getTags.type";
+import type { CreateTagReqBody } from "../../../shared/types/tag/createTag.type";
+import type { GetTagsResBody } from "../../../shared/types/tag/getTags.type";
 import { AppError } from "../config/appError.config";
 import tagService from "../service/tag.service";
 
@@ -18,7 +18,7 @@ logRouter.post("/", async (req: Request<CreateTagReqBody>, res: Response) => {
 	}
 
 	await tagService.create(req.body.tagName);
-	
+
 	res.sendStatus(201);
 });
 

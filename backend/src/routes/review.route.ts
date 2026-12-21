@@ -2,16 +2,16 @@ import { type Request, type Response, Router } from "express";
 import type {
 	CreateReviewReqBody,
 	CreateReviewReqParams,
-} from "../../shared/types/review/createReview.type";
-import type { DeleteReviewReqParams } from "../../shared/types/review/deleteReview.type";
+} from "../../../shared/types/review/createReview.type";
+import type { DeleteReviewReqParams } from "../../../shared/types/review/deleteReview.type";
 import type {
 	GetReviewsByProductIdReqParams,
 	GetReviewsByProductIdResBody,
-} from "../../shared/types/review/getReviewsByProductId.type";
+} from "../../../shared/types/review/getReviewsByProductId.type";
 import type {
 	UpdateReviewReqBody,
 	UpdateReviewReqParams,
-} from "../../shared/types/review/updateReview.type";
+} from "../../../shared/types/review/updateReview.type";
 import reviewService from "../service/review.service";
 
 const reviewRouter = Router({ mergeParams: true });
@@ -64,7 +64,7 @@ reviewRouter.delete(
 	"/:reviewId",
 	async (req: Request<DeleteReviewReqParams>, res: Response) => {
 		const { reviewId } = req.params;
-		
+
 		reviewService.deleteReview(Number(reviewId));
 
 		res.sendStatus(200);

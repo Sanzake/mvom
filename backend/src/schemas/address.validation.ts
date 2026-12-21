@@ -1,5 +1,5 @@
 import type { JSONSchemaType } from "ajv";
-import type { CreateAddressReqBody } from "../../shared/types/address/createAddress.type";
+import type { CreateAddressReqBody } from "../../../shared/types/address/createAddress.type";
 
 export const createAddressBodySchema: JSONSchemaType<CreateAddressReqBody> = {
 	type: "object",
