@@ -4,7 +4,7 @@ import type { User } from "../user/user.type";
 export type Vendor = {
 	id: number;
 	name: string;
-	phone: string;
+	email: string;
 	products: Product[];
 	user: User;
 	createdAt: Date;

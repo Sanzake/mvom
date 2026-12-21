@@ -6,7 +6,7 @@ import type { User } from "../user/user.type";
 export type Customer = {
 	id: number;
 	name: string;
-	phone: string;
+	email: string;
 	addresses: Address[];
 	orders: Order[];
 	reviews: Review[];
