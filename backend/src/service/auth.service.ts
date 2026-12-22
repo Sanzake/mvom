@@ -1,4 +1,4 @@
-import type { CreateUserData } from "../../../shared/types/user/createUser.type";
+import type { CreateUserData } from "../../../shared/types/user/CreateUser.type";
 import customerService from "./customer.service";
 import userService from "./user.service";
 import vendorService from "./vendor.service";

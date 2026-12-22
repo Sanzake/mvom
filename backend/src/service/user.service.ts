@@ -1,4 +1,4 @@
-import type { CreateUserData } from "../../../shared/types/user/createUser.type";
+import type { CreateUserData } from "../../../shared/types/user/CreateUser.type";
 import type { User } from "../../../shared/types/user/user.type";
 import { AppError } from "../config/appError.config";
 import userRepository from "../repository/user.repository";

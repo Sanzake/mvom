@@ -20,12 +20,20 @@ authRouter.post(
 
 		if (modeParameter === "signup") {
 			if ("name" in user) {
-				user.passwordHash = await hashPassword(user.passwordHash);
-				await authService.register(user);
+				const passwordHash = await hashPassword(user.password);
+				await authService.register({
+					name: user.name,
+					email: user.email,
+					passwordHash: passwordHash,
+					role: user.role,
+				});
 				res.sendStatus(201);
 			}
 		} else if (modeParameter === "login") {
-			const token = await loginService.login(user);
+			const token = await loginService.login({
+				email: user.email,
+				password: user.password,
+			});
 			res.json({ token });
 		}
 	},

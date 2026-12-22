@@ -1,10 +1,14 @@
-import type { CreateUserData } from "./createUser.type";
-import type { LoginUserData } from "./loginUser.type";
+import type { CreateUserData } from "./CreateUser.type";
+import type { LoginUserData } from "./LoginUser.type";
 
 export type AuthUserResBody = {
 	token: string;
 };
 
+export type CreateUserReqBody = Pick<CreateUserData, "name" | "email" | "role"> & {
+	password: string;
+};
+
 export type AuthUserReqBody = {
-	user: CreateUserData | LoginUserData;
+	user: CreateUserReqBody | LoginUserData;
 };

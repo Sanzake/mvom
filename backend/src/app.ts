@@ -1,3 +1,4 @@
+import cors from "cors";
 import express from "express";
 import { AppDataSource } from "./data-source";
 import { errorHandler } from "./middlewares/errorHandler.middleware";
@@ -12,6 +13,9 @@ const port = 8765;
 
 const main = async () => {
 	await AppDataSource.initialize();
+
+	app.use(cors({}));
+
 	app.use(express.json());
 
 	app.use("/product", productRouter);
