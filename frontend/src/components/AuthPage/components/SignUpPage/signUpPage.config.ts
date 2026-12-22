@@ -7,10 +7,11 @@ export const signUpSchema = object({
 	passwordConfirmation: string()
 		.oneOf(
 			[ref("password")],
-			"Password confirmation doesnt match the password!",
+			"Password confirmation doesn`t match the password!",
 		)
 		.required("Password confirmation is required!"),
 	isVendor: boolean().required(),
+	acceptTermsConditions: boolean().required().oneOf([true], "You must accept Term and Conditions!")
 });
 
 export type SignUpForm = InferType<typeof signUpSchema>;
@@ -21,4 +22,5 @@ export const defaultValues: SignUpForm = {
 	password: "",
 	passwordConfirmation: "",
 	isVendor: false,
+	acceptTermsConditions: false
 };

@@ -1,14 +1,32 @@
-import { Route, Routes } from "react-router"
-import { AuthPage } from "./components/AuthPage/AuthPage"
+import { ThemeProvider } from "@emotion/react";
+import { CssBaseline, createTheme } from "@mui/material";
+import { indigo } from "@mui/material/colors";
+import { Route, Routes } from "react-router";
+import { AuthPage } from "./components/AuthPage/AuthPage";
+import "@fontsource-variable/manrope"
+
+const theme = createTheme({
+	palette: {
+		primary: {
+			main: indigo[500],
+		},
+	},
+  typography: {
+    fontFamily: '"Manrope Variable", sans-serif',
+  }
+});
 
 const App = () => {
-  return (
-    <div>
-      <Routes>
-        <Route path="/auth" element={<AuthPage/>}/>
-      </Routes>
-    </div>
-  )
-}
+	return (
+		<div>
+			<ThemeProvider theme={theme}>
+				<CssBaseline />
+				<Routes>
+					<Route path="/auth" element={<AuthPage />} />
+				</Routes>
+			</ThemeProvider>
+		</div>
+	);
+};
 
-export default App
+export default App;
