@@ -9,6 +9,7 @@ import {
 import type { ChangeEvent } from "react";
 import { Controller, useForm } from "react-hook-form";
 import type { LoginUserData } from "../../../../../../shared/types/user/LoginUser.type";
+import { useUserStore } from "../../../../store/useUserStore";
 import { useLoginUser } from "./hooks/useLoginUser.query";
 import { defaultValues, loginSchema } from "./loginPage.config";
 
@@ -22,12 +23,17 @@ export const LoginPage = () => {
 
 	const { mutateAsync: loginUser } = useLoginUser();
 
+	const { setIsVendor } = useUserStore();
+
 	const onSubmit = async (data: LoginUserData) => {
 		const response = await loginUser({
 			email: data.email,
 			password: data.password,
 		});
 		localStorage.setItem("token", response.data.token);
+		if (response.data.isVendor) {
+			setIsVendor(true)
+		} else {setIsVendor(false)}
 		// note: add logic to remember me
 		reset();
 	};
@@ -38,7 +44,12 @@ export const LoginPage = () => {
 				control={control}
 				name="email"
 				render={({ field, fieldState }) => (
-					<TextField {...field} label="Enter your email" error={!!fieldState.error} helperText={fieldState.error?.message} />
+					<TextField
+						{...field}
+						label="Enter your email"
+						error={!!fieldState.error}
+						helperText={fieldState.error?.message}
+					/>
 				)}
 			/>
 
@@ -46,7 +57,13 @@ export const LoginPage = () => {
 				control={control}
 				name="password"
 				render={({ field, fieldState }) => (
-					<TextField {...field} type="password" label="Enter your password" error={!!fieldState.error} helperText={fieldState.error?.message} />
+					<TextField
+						{...field}
+						type="password"
+						label="Enter your password"
+						error={!!fieldState.error}
+						helperText={fieldState.error?.message}
+					/>
 				)}
 			/>
 

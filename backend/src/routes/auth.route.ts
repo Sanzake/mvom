@@ -30,11 +30,11 @@ authRouter.post(
 				res.sendStatus(201);
 			}
 		} else if (modeParameter === "login") {
-			const token = await loginService.login({
+			const {token, isVendor} = await loginService.login({
 				email: user.email,
 				password: user.password,
 			});
-			res.json({ token });
+			res.json({ token, isVendor });
 		}
 	},
 );
