@@ -10,7 +10,7 @@ import type { ChangeEvent } from "react";
 import { Controller, useForm } from "react-hook-form";
 import type { LoginUserData } from "../../../../../../shared/types/user/LoginUser.type";
 import { useUserStore } from "../../../../store/useUserStore";
-import { useLoginUser } from "./hooks/useLoginUser.query";
+import { useLoginUser } from "./hooks/useLoginUser.mutation";
 import { defaultValues, loginSchema } from "./loginPage.config";
 
 type LoginForm = LoginUserData & { rememberMe: boolean };

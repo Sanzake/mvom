@@ -9,7 +9,7 @@ import {
 import { isAxiosError } from "axios";
 import type { ChangeEvent, FC } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { useCreateUser } from "./hooks/useCreateUser.query";
+import { useCreateUser } from "./hooks/useCreateUser.mutatuion";
 import {
 	defaultValues,
 	type SignUpForm,
