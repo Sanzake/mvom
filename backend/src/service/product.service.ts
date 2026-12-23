@@ -6,7 +6,7 @@ import type { UpdateProductBody } from "../../../shared/types/product/updateProd
 import type { Vendor } from "../../../shared/types/vendor/vendor.type";
 import productRepository from "../repository/product.repository";
 
-const getAll = (): Promise<Product[]> => productRepository.find();
+const getAll = (): Promise<Product[]> => productRepository.find({relations: {vendor:true, tags: true}});
 
 const getById = (productId: number): Promise<Product | null> =>
 	productRepository.findOne({ where: { id: productId } });
