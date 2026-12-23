@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import type { GetProductsResBody } from "../../../../../shared/types/product/getProducts.type";
+import type { GetProductsResBody } from "../../../shared/types/product/getProducts.type";
 
 const productsLink = "http://localhost:8765/product";
 

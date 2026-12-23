@@ -3,7 +3,8 @@ import { CssBaseline, createTheme } from "@mui/material";
 import { indigo } from "@mui/material/colors";
 import { Route, Routes } from "react-router";
 import { AuthPage } from "./components/AuthPage/AuthPage";
-import "@fontsource-variable/manrope"
+import "@fontsource-variable/manrope";
+import { HomePage } from "./components/HomePage/HomePage";
 import { ProductsPage } from "./components/ProductsPage/ProductsPage";
 
 const theme = createTheme({
@@ -12,9 +13,9 @@ const theme = createTheme({
 			main: indigo[500],
 		},
 	},
-  typography: {
-    fontFamily: '"Manrope Variable", sans-serif',
-  }
+	typography: {
+		fontFamily: '"Manrope Variable", sans-serif',
+	},
 });
 
 const App = () => {
@@ -25,6 +26,7 @@ const App = () => {
 				<Routes>
 					<Route path="/auth" element={<AuthPage />} />
 					<Route path="/product" element={<ProductsPage />} />
+					<Route path="/" element={<HomePage />} />
 				</Routes>
 			</ThemeProvider>
 		</div>
