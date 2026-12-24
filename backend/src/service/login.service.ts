@@ -20,8 +20,7 @@ const login = async (user: LoginUserData): Promise<AuthUserResBody> => {
 		throw new AppError("ERROR! Invalid email or password!", 401);
 
 	return {
-		token: generateToken(currentUser.role),
-		isVendor: currentUser.role === "vendor",
+		token: generateToken({isVendor: currentUser.role === "vendor", userId: currentUser.id})
 	};
 };
 

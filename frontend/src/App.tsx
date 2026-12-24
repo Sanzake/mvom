@@ -4,6 +4,7 @@ import { indigo } from "@mui/material/colors";
 import { Route, Routes } from "react-router";
 import { AuthPage } from "./components/AuthPage/AuthPage";
 import "@fontsource-variable/manrope";
+import { CartPage } from "./components/CartPage/CartPage";
 import { HomePage } from "./components/HomePage/HomePage";
 
 const theme = createTheme({
@@ -25,6 +26,7 @@ const App = () => {
 				<Routes>
 					<Route path="/auth" element={<AuthPage />} />
 					<Route path="/" element={<HomePage />} />
+					<Route path="/cart" element={<CartPage />} />
 				</Routes>
 			</ThemeProvider>
 		</div>

@@ -1,12 +1,16 @@
 import type { CreateUserData } from "./CreateUser.type";
 import type { LoginUserData } from "./LoginUser.type";
 
+export type TokenPayload = { isVendor: boolean; userId: number };
+
 export type AuthUserResBody = {
-	token: string,
-	isVendor: boolean
+	token: string;
 };
 
-export type CreateUserReqBody = Pick<CreateUserData, "name" | "email" | "role"> & {
+export type CreateUserReqBody = Pick<
+	CreateUserData,
+	"name" | "email" | "role"
+> & {
 	password: string;
 };
 

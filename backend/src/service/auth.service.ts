@@ -13,7 +13,7 @@ const register = async (user: CreateUserData): Promise<void> => {
 
 	if (user.role === "vendor") {
 		await vendorService.create(newUser);
-	} else if (user.role === "customer") {
+	} else {
 		await customerService.create(newUser);
 	}
 };

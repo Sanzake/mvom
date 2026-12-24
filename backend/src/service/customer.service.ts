@@ -6,7 +6,7 @@ const getAllCustomers = (): Promise<Customer[]> =>
 	customerRepository.find({ relations: { addresses: true } });
 
 const getCustomerById = (id: number): Promise<Customer | null> =>
-	customerRepository.findOneBy({ id });
+	customerRepository.findOne({where: { id }, relations: {cart: {cartItems: true}}});
 
 const create = (user: User): Promise<Customer> =>
 	customerRepository.save({

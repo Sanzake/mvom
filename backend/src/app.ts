@@ -3,6 +3,7 @@ import express from "express";
 import { AppDataSource } from "./data-source";
 import { errorHandler } from "./middlewares/errorHandler.middleware";
 import authRouter from "./routes/auth.route";
+import cartRouter from "./routes/cart.route";
 import categoryRouter from "./routes/category.route";
 import customerRouter from "./routes/customer.route";
 import productRouter from "./routes/product.route";
@@ -23,6 +24,7 @@ const main = async () => {
 	app.use("/tag", tagRouter);
 	app.use("/customer", customerRouter);
 	app.use("/auth", authRouter);
+	app.use("/cart", cartRouter);
 
 	app.use(errorHandler);
 	app.listen(port, () => console.log("Server listening on 8765..."));

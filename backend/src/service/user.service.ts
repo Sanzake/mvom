@@ -17,7 +17,16 @@ const create = async (user: CreateUserData): Promise<User> => {
 };
 
 const getUserByEmail = (email: string): Promise<User | null> => {
-	return userRepository.findOne({ where: { email } });
+	return userRepository.findOne({
+		where: { email },
+		relations: { customer: true },
+	});
 };
 
-export default { create, getUserByEmail };
+const getUserById = (id: number): Promise<User | null> =>
+	userRepository.findOne({
+		where: { id },
+		relations: { customer: { cart: { cartItems: {product: true} } } },
+	});
+
+export default { create, getUserByEmail, getUserById };
