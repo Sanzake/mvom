@@ -2,13 +2,13 @@ import {
 	CreateDateColumn,
 	DeleteDateColumn,
 	Entity,
-	JoinTable,
-	ManyToMany,
+	JoinColumn,
+	OneToMany,
 	OneToOne,
 	PrimaryGeneratedColumn,
 } from "typeorm";
+import { CartItem } from "./CartItem.entity";
 import { Customer } from "./Customer.entity";
-import { Product } from "./Product.entity";
 
 @Entity()
 export class Cart {
@@ -19,11 +19,15 @@ export class Cart {
 		() => Customer,
 		(customer) => customer.cart,
 	)
+	@JoinColumn()
 	customer: Customer;
 
-	@ManyToMany(() => Product)
-	@JoinTable()
-	products: Product[];
+	@OneToMany(
+		() => CartItem,
+		(item) => item.cart,
+		{ cascade: true },
+	)
+	cartItems: CartItem[];
 
 	@CreateDateColumn()
 	createdAt: Date;

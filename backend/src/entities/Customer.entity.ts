@@ -54,8 +54,8 @@ export class Customer {
 	@OneToOne(
 		() => Cart,
 		(cart) => cart.customer,
+		{cascade: true}
 	)
-	@JoinColumn()
 	cart: Cart;
 
 	@CreateDateColumn()

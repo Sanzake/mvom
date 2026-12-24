@@ -2,6 +2,7 @@ import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { Address } from "./entities/Address.entity";
 import { Cart } from "./entities/Cart.entity";
+import { CartItem } from "./entities/CartItem.entity";
 import { Coupon } from "./entities/Coupon.entity";
 import { Customer } from "./entities/Customer.entity";
 import { Log } from "./entities/Log.entity";
@@ -34,6 +35,7 @@ export const AppDataSource = new DataSource({
 		Tag,
 		User,
 		Cart,
+		CartItem,
 	],
 	migrations: [],
 	subscribers: [],
