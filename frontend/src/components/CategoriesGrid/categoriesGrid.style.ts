@@ -4,8 +4,8 @@ import type { SystemStyleObject } from "@mui/system";
 
 export const categoriesGrid: CSSProperties = {
 	display: "flex",
-	justifyContent: "center",
 	flexDirection: "column",
+	justifyContent: "center",
 	textAlign: "center",
 	width: "100%",
 	marginTop: "20px",
@@ -13,10 +13,9 @@ export const categoriesGrid: CSSProperties = {
 
 export const categoriesWrapper: CSSProperties = {
 	display: "grid",
-	gridTemplateColumns: "repeat(auto-fit, 250px)",
-	gridAutoRows: "250px",
+	gridTemplateColumns: "repeat(auto-fit, 100px)",
+	gridAutoRows: "100px",
 	justifyContent: "center",
-	alignItems: "stretch",
 	gap: "20px",
 	textAlign: "center",
 	width: "100%",
@@ -25,9 +24,16 @@ export const categoriesWrapper: CSSProperties = {
 
 export const cardHover: SystemStyleObject<Theme> = {
 	"&:hover": { boxShadow: 20 },
+	display: "flex",
+	alignItems: "center",
+	justifyContent: "center",
+	textAlign: "center",
+	border: "solid 2px transparent",
 };
 
 export const currentCard: SystemStyleObject<Theme> = {
-	border: "3px solid",
 	borderColor: "secondary.main",
+};
+
+export const categoryText: CSSProperties = {
 };

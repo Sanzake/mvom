@@ -1,15 +1,15 @@
-import { Box, Card, CardContent, CardMedia, Typography } from "@mui/material";
+import { Box, Card, CardContent, Typography } from "@mui/material";
 import type { FC } from "react";
 import type { ProductCategory } from "../../../../shared/enum/productCategory.enum";
-import { cardHover, categoriesGrid, categoriesWrapper, currentCard } from "./categoriesGrid.style";
+import { cardHover, categoriesGrid, categoriesWrapper, categoryText, currentCard } from "./categoriesGrid.style";
 import { useGetCategories } from "./hooks/useGetCategories.query";
 
 type Props = {
     currentCategory: ProductCategory | undefined
-	chooseCategory: (category: ProductCategory) => void;
+	toggleCategory: (category: ProductCategory | undefined) => void;
 };
 
-export const CategoriesGrid: FC<Props> = ({ currentCategory, chooseCategory }) => {
+export const CategoriesGrid: FC<Props> = ({ currentCategory, toggleCategory }) => {
 	const { categories, isLoading, error } = useGetCategories();
 
     if (isLoading) return <p>Loading</p>
@@ -20,15 +20,9 @@ export const CategoriesGrid: FC<Props> = ({ currentCategory, chooseCategory }) =
 			<Typography variant="h4">Browse by category</Typography>
 			<Box sx={categoriesWrapper}>
 				{categories.map((category) => (
-					<Card key={category} onClick={() => chooseCategory(category)} sx={[cardHover, category === currentCategory && currentCard]}>
-						<CardMedia
-							component="img"
-							height="190px"
-							image={`https://picsum.photos/seed/${category}/250/190`}
-							alt="random image"
-						/>
+					<Card key={category} onClick={() => toggleCategory(currentCategory === category ? undefined : category)} sx={[cardHover, category === currentCategory && currentCard]}>
 						<CardContent>
-							<Typography variant="h5">{category}</Typography>
+							<Typography variant="button" sx={categoryText}>{category}</Typography>
 						</CardContent>
 					</Card>
 				))}

@@ -4,19 +4,18 @@ import type { ProductCategory } from "../../../../shared/enum/productCategory.en
 import { useGetProducts } from "../../hooks/useGetProducts.query";
 import { CategoriesGrid } from "../CategoriesGrid/CategoriesGrid";
 import { ProductGrid } from "../ProductGrid/ProductGrid";
-import SearchBar from "../SearchBar/SearchBar";
+import { SearchBar } from "../SearchBar/SearchBar";
 import { header, homePage, productsGrid } from "./homePage.style";
+import { filterProducts } from "./homePage.utils";
 
-export const handleSearch = () => {};
 
 export const HomePage = () => {
 	const [filterCategory, setFilterCategory] = useState<ProductCategory>();
+	const [searchResult, setSearchResult] = useState("");
 
 	const { products, isLoading, error } = useGetProducts();
 
-	const productsToShow = !filterCategory
-		? products.filter((product) => product.id > 37)
-		: products.filter((product) => product.category === filterCategory);
+	const productsToShow = filterProducts(products, searchResult, filterCategory)
 
 	if (isLoading) return <p>Loading</p>;
 	if (error) return <p>ERROR!</p>;
@@ -28,14 +27,19 @@ export const HomePage = () => {
 				<Typography variant="h6">
 					Shop from thousands😂 of vendors in one convenient marketplace
 				</Typography>
-				<SearchBar />
+				<SearchBar setSearchResult={setSearchResult} />
 			</Box>
 
-			<CategoriesGrid currentCategory={filterCategory} chooseCategory={setFilterCategory} />
+			<CategoriesGrid
+				currentCategory={filterCategory}
+				toggleCategory={setFilterCategory}
+			/>
 
 			<Box sx={productsGrid}>
 				<Typography variant="h4">
-					{!filterCategory ? "Featured products" : "Search results"}
+					{!filterCategory
+						? "Featured products"
+						: `Search results for '${filterCategory}'`}
 				</Typography>
 				<ProductGrid products={productsToShow} />
 			</Box>

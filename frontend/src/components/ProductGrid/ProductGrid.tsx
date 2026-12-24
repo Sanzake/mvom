@@ -9,7 +9,7 @@ type Props = {
 
 export const ProductGrid: FC<Props> = ({ products }) => (
 	<Box sx={productCardWrapper}>
-		{products?.map((product) => (
+		{products.length ? products?.map((product) => (
 			<Card key={product.id}>
 				<CardMedia
 					component="img"
@@ -28,6 +28,6 @@ export const ProductGrid: FC<Props> = ({ products }) => (
 					))}
 				</CardContent>
 			</Card>
-		))}
+		)) : <Typography variant="h3">Products not found!</Typography>}
 	</Box>
 );

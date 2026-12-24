@@ -5,7 +5,6 @@ export const productCardWrapper: CSSProperties = {
 	gridTemplateColumns: "repeat(auto-fit, 250px)",
 	gridAutoRows: "420px",
 	justifyContent: "center",
-	alignItems: "stretch",
 	gap: "20px",
 	width: "100%",
 	marginTop: "20px"
