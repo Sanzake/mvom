@@ -5,7 +5,6 @@ import { Route, Routes } from "react-router";
 import { AuthPage } from "./components/AuthPage/AuthPage";
 import "@fontsource-variable/manrope";
 import { HomePage } from "./components/HomePage/HomePage";
-import { ProductsPage } from "./components/ProductsPage/ProductsPage";
 
 const theme = createTheme({
 	palette: {
@@ -25,7 +24,6 @@ const App = () => {
 				<CssBaseline />
 				<Routes>
 					<Route path="/auth" element={<AuthPage />} />
-					<Route path="/product" element={<ProductsPage />} />
 					<Route path="/" element={<HomePage />} />
 				</Routes>
 			</ThemeProvider>

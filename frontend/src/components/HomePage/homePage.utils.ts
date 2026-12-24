@@ -12,7 +12,7 @@ const filterProductsBySearchResult = (
 			product.vendor.name.toLowerCase().includes(lowerSearchResult),
 	);
 };
-
+// note: filtering by name on the db level
 export const filterProducts = (
 	products: Product[],
 	searchResult: string,

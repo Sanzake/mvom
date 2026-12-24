@@ -12,6 +12,7 @@ import {
 	PrimaryGeneratedColumn,
 } from "typeorm";
 import { ProductCategory } from "../../../shared/enum/productCategory.enum";
+import { Cart } from "./Cart.entity";
 import { Order } from "./Order.entity";
 import { Review } from "./Review.entity";
 import { Tag } from "./Tag.entity";
@@ -55,6 +56,12 @@ export class Product {
 
 	@ManyToMany(() => Order)
 	orders: Order[];
+
+	@OneToMany(
+		() => Cart,
+		(cart) => cart.products,
+	)
+	carts: Cart[];
 
 	@CreateDateColumn()
 	createdAt: Date;

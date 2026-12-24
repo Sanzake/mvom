@@ -9,6 +9,7 @@ import {
 	PrimaryGeneratedColumn,
 } from "typeorm";
 import { Address } from "./Address.entity";
+import { Cart } from "./Cart.entity";
 import { Order } from "./Order.entity";
 import { Review } from "./Review.entity";
 import { User } from "./User.entity";
@@ -49,6 +50,13 @@ export class Customer {
 	)
 	@JoinColumn()
 	user: User;
+
+	@OneToOne(
+		() => Cart,
+		(cart) => cart.customer,
+	)
+	@JoinColumn()
+	cart: Cart;
 
 	@CreateDateColumn()
 	createdAt: Date;

@@ -14,6 +14,7 @@ const create = (user: User): Promise<InsertResult> =>
 		name: user.name,
 		email: user.email,
 		user: user,
+		cart: {products: []}
 	});
 
 export default {
