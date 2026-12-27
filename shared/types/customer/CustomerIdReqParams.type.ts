@@ -1,3 +1,3 @@
 export type CustomerIdReqParams = {
-    customerId: string
+    userId: string
 }

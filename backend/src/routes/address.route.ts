@@ -11,7 +11,7 @@ import {
 	updateAddressBodySchema,
 } from "../schemas/address.validation";
 import addressService from "../service/address.service";
-import customerService from "../service/customer.service";
+import userService from "../service/user.service";
 
 const addressRouter = Router({ mergeParams: true });
 
@@ -22,9 +22,11 @@ addressRouter.post(
 		req: Request<CustomerIdReqParams, unknown, CreateAddressReqBody>,
 		res: Response,
 	) => {
-		const { customerId } = req.params;
-		const customer = await customerService.getCustomerById(Number(customerId));
+		const { userId } = req.params;
+		const user = await userService.getUserById(Number(userId));
+		if (!user) throw new AppError("ERROR! User not found!", 404);
 
+		const customer = user.customer;
 		if (customer === null) {
 			throw new AppError("Error! Customer not found!", 404);
 		}
@@ -44,8 +46,11 @@ addressRouter.patch(
 		req: Request<AddressIdReqParams, unknown, UpdateAddressReqBody>,
 		res: Response,
 	) => {
-		const { customerId, addressId } = req.params;
-		const customer = await customerService.getCustomerById(Number(customerId));
+		const { userId, addressId } = req.params;
+		const user = await userService.getUserById(Number(userId));
+		if (!user) throw new AppError("ERROR! User not found!", 404);
+
+		const customer = user.customer;
 		if (customer === null) {
 			throw new AppError("Error! Customer not found!", 404);
 		}
@@ -85,8 +90,11 @@ addressRouter.get(
 		req: Request<CustomerIdReqParams>,
 		res: Response<GetAddressByCustomerResBody>,
 	) => {
-		const { customerId } = req.params;
-		const customer = await customerService.getCustomerById(Number(customerId));
+		const { userId } = req.params;
+		const user = await userService.getUserById(Number(userId));
+		if (!user) throw new AppError("ERROR! User not found!", 404);
+
+		const customer = user.customer;
 		if (customer === null) {
 			throw new AppError("Error! Customer not found!", 404);
 		}

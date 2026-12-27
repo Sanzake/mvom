@@ -3,14 +3,13 @@ import {
 	CreateDateColumn,
 	DeleteDateColumn,
 	Entity,
-	JoinTable,
-	ManyToMany,
 	ManyToOne,
+	OneToMany,
 	PrimaryGeneratedColumn,
 } from "typeorm";
 import { OrderStatus } from "../../../shared/enum/orderStatus.enum";
 import { Customer } from "./Customer.entity";
-import { Product } from "./Product.entity";
+import { OrderItem } from "./OrderItem.entity";
 
 @Entity()
 export class Order {
@@ -24,11 +23,14 @@ export class Order {
 	customer: Customer;
 
 	@Column({ type: "enum", enum: OrderStatus, default: OrderStatus.Shipped })
-	status: OrderStatus = OrderStatus.Shipped;
+	status: OrderStatus;
 
-	@ManyToMany(() => Product)
-	@JoinTable()
-	products: Product[];
+	@OneToMany(
+		() => OrderItem,
+		(orderItem) => orderItem.order,
+		{ cascade: true },
+	)
+	orderItems: OrderItem[];
 
 	@CreateDateColumn()
 	createdAt: Date;

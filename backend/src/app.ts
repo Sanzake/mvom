@@ -6,6 +6,7 @@ import authRouter from "./routes/auth.route";
 import cartRouter from "./routes/cart.route";
 import categoryRouter from "./routes/category.route";
 import customerRouter from "./routes/customer.route";
+import orderRouter from "./routes/order.router";
 import productRouter from "./routes/product.route";
 import tagRouter from "./routes/tag.route";
 
@@ -25,6 +26,7 @@ const main = async () => {
 	app.use("/customer", customerRouter);
 	app.use("/auth", authRouter);
 	app.use("/cart", cartRouter);
+	app.use("/order", orderRouter);
 
 	app.use(errorHandler);
 	app.listen(port, () => console.log("Server listening on 8765..."));

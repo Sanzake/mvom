@@ -54,13 +54,8 @@ const changeQuantity = async (userId: number, cartItemId: number, newQuantity: n
 	if (!cart) throw new AppError("ERROR! Cart not found!", 404);
 
 	const cartItems = cart.cartItems
-	console.log(cartItemId);
-	console.log(typeof(cartItemId));
-	
 	
 	const targetItem = cartItems.find((cartItem) => cartItem.id === cartItemId)
-	console.log(typeof(cartItems[0].id));
-	console.log(targetItem);
 
 	if (!targetItem) throw new AppError("ERROR! Target item not found!", 404);
 

@@ -9,12 +9,11 @@ export class CartItem {
 
 	@ManyToOne(
 		() => Cart,
-		(cart) => cart.cartItems,
-		{ onDelete: "CASCADE" }
+		(cart) => cart.cartItems
 	)
 	cart: Cart;
 
-	@ManyToOne(() => Product, { onDelete: "CASCADE" })
+	@ManyToOne(() => Product)
 	product: Product;
 
 	@Column({ default: 1 })

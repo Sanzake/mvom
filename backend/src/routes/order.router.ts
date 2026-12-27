@@ -1,110 +1,95 @@
 import { type Request, type Response, Router } from "express";
-import type { CustomerIdReqParams } from "../../../shared/types/customer/CustomerIdReqParams.type";
-import type { CreateOrderReqBody } from "../../../shared/types/order/createOrder.type";
-import type { GetOrderResBody } from "../../../shared/types/order/getOrder.type";
-import type { GetOrdersByCustomerResBody } from "../../../shared/types/order/getOrdersByCustomer.type";
-import type { OrderIdReqParams } from "../../../shared/types/order/OrderIdReqParams.type";
 import { AppError } from "../config/appError.config";
-import customerService from "../service/customer.service";
 import orderService from "../service/order.service";
+import { verifyToken } from "../utils/token.util";
 
-const orderRouter = Router({ mergeParams: true });
+const orderRouter = Router();
 
-orderRouter.post(
-	"/",
-	async (
-		req: Request<CustomerIdReqParams, unknown, CreateOrderReqBody>,
-		res: Response,
-	) => {
-		const { customerId } = req.params;
+orderRouter.post("/", async (req: Request, res: Response) => {
+	const token = req.headers.authorization;
+	if (!token) throw new AppError("Authorization header required", 401);
 
-		const customer = await customerService.getCustomerById(Number(customerId));
-		if (customer === null) {
-			throw new AppError("Error! Customer not found!", 404);
-		}
+	const { userId } = verifyToken(token.slice(7));
 
-		const productsList = req.body.productsList;
+	await orderService.create(Number(userId));
 
-		orderService.create(customer, productsList);
+	res.sendStatus(201);
+});
 
-		res.sendStatus(201);
-	},
-);
+// orderRouter.get(
+// 	"/:orderId",
+// 	async (req: Request<OrderIdReqParams>, res: Response<GetOrderResBody>) => {
+// 		const { customerId, orderId } = req.params;
 
-orderRouter.get(
-	"/:orderId",
-	async (req: Request<OrderIdReqParams>, res: Response<GetOrderResBody>) => {
-		const { customerId, orderId } = req.params;
+// 		const customer = await customerService.getCustomerById(Number(customerId));
+// 		if (customer === null) {
+// 			throw new AppError("Error! Customer not found!", 404);
+// 		}
 
-		const customer = await customerService.getCustomerById(Number(customerId));
-		if (customer === null) {
-			throw new AppError("Error! Customer not found!", 404);
-		}
+// 		const order = await orderService.getOrderById(Number(orderId));
+// 		if (order === null) {
+// 			throw new AppError("Order not found!", 404);
+// 		}
 
-		const order = await orderService.getOrderById(Number(orderId));
-		if (order === null) {
-			throw new AppError("Order not found!", 404);
-		}
+// 		if (order.customer.id !== customer.id) {
+// 			throw new AppError(
+// 				`Not found order #${orderId} for customer #${customer.name}`,
+// 				404,
+// 			);
+// 		}
 
-		if (order.customer.id !== customer.id) {
-			throw new AppError(
-				`Not found order #${orderId} for customer #${customer.name}`,
-				404,
-			);
-		}
+// 		res.json({ data: order });
+// 	},
+// );
 
-		res.json({ data: order });
-	},
-);
+// orderRouter.get(
+// 	"/",
+// 	async (
+// 		req: Request<CustomerIdReqParams>,
+// 		res: Response<GetOrdersByCustomerResBody>,
+// 	) => {
+// 		const { customerId } = req.params;
 
-orderRouter.get(
-	"/",
-	async (
-		req: Request<CustomerIdReqParams>,
-		res: Response<GetOrdersByCustomerResBody>,
-	) => {
-		const { customerId } = req.params;
+// 		const customer = await customerService.getCustomerById(Number(customerId));
+// 		if (customer === null) {
+// 			throw new AppError("Error! Customer not found!", 404);
+// 		}
 
-		const customer = await customerService.getCustomerById(Number(customerId));
-		if (customer === null) {
-			throw new AppError("Error! Customer not found!", 404);
-		}
+// 		const data = await orderService.getOrdersByCustomer(customer);
 
-		const data = await orderService.getOrdersByCustomer(customer);
+// 		if (data === null)
+// 			throw new AppError("Orders for this customer not found", 404);
 
-		if (data === null)
-			throw new AppError("Orders for this customer not found", 404);
+// 		res.json({ data });
+// 	},
+// );
 
-		res.json({ data });
-	},
-);
+// orderRouter.patch(
+// 	"/:orderId",
+// 	async (req: Request<OrderIdReqParams>, res: Response) => {
+// 		const { customerId, orderId } = req.params;
 
-orderRouter.patch(
-	"/:orderId",
-	async (req: Request<OrderIdReqParams>, res: Response) => {
-		const { customerId, orderId } = req.params;
+// 		const customer = await customerService.getCustomerById(Number(customerId));
+// 		if (customer === null) {
+// 			throw new AppError("Error! Customer not found!", 404);
+// 		}
 
-		const customer = await customerService.getCustomerById(Number(customerId));
-		if (customer === null) {
-			throw new AppError("Error! Customer not found!", 404);
-		}
+// 		const order = await orderService.getOrderById(Number(orderId));
+// 		if (order === null) {
+// 			throw new AppError("Order not found!", 404);
+// 		}
 
-		const order = await orderService.getOrderById(Number(orderId));
-		if (order === null) {
-			throw new AppError("Order not found!", 404);
-		}
+// 		if (order.customer.id !== customer.id) {
+// 			throw new AppError(
+// 				`Not found order #${orderId} for customer #${customer.name}`,
+// 				404,
+// 			);
+// 		}
 
-		if (order.customer.id !== customer.id) {
-			throw new AppError(
-				`Not found order #${orderId} for customer #${customer.name}`,
-				404,
-			);
-		}
+// 		orderService.updateOrderStatus(order.id);
 
-		orderService.updateOrderStatus(order.id);
-
-		res.sendStatus(200);
-	},
-);
+// 		res.sendStatus(200);
+// 	},
+// );
 
 export default orderRouter;
