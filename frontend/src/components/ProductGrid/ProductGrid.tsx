@@ -18,6 +18,8 @@ type Props = {
 export const ProductGrid: FC<Props> = ({ products }) => {
 	const { mutateAsync: addToCart } = useAddToCart();
 
+	const isLogined = !!localStorage.getItem("token")
+
 	const handleAddToCart = (productId: number) => {
 		addToCart({productId, quantity: 1})
 	};
@@ -46,7 +48,7 @@ export const ProductGrid: FC<Props> = ({ products }) => {
 									</Typography>
 								))}
 							</Box>
-							<Button
+							{isLogined && <Button
 								variant="contained"
 								onClick={() => handleAddToCart(product.id)}
 								color="secondary"
@@ -54,7 +56,7 @@ export const ProductGrid: FC<Props> = ({ products }) => {
 								sx={addItemButton}
 							>
 								Add to cart
-							</Button>
+							</Button>}
 						</CardContent>
 					</Card>
 				))

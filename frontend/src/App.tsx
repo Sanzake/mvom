@@ -6,6 +6,7 @@ import { AuthPage } from "./components/AuthPage/AuthPage";
 import "@fontsource-variable/manrope";
 import { CartPage } from "./components/CartPage/CartPage";
 import { HomePage } from "./components/HomePage/HomePage";
+import { NavBar } from "./components/NavBar/NavBar";
 
 const theme = createTheme({
 	palette: {
@@ -23,6 +24,7 @@ const App = () => {
 		<div>
 			<ThemeProvider theme={theme}>
 				<CssBaseline />
+				<NavBar/>
 				<Routes>
 					<Route path="/auth" element={<AuthPage />} />
 					<Route path="/" element={<HomePage />} />

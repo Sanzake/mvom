@@ -8,6 +8,7 @@ import {
 } from "@mui/material";
 import type { ChangeEvent } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 import type { LoginUserData } from "../../../../../../shared/types/user/LoginUser.type";
 import { useUserStore } from "../../../../store/useUserStore";
 import { useLoginUser } from "./hooks/useLoginUser.mutation";
@@ -21,6 +22,8 @@ export const LoginPage = () => {
 		defaultValues,
 	});
 
+	const navigate = useNavigate();
+
 	const { mutateAsync: loginUser } = useLoginUser();
 
 	const { setIsVendor } = useUserStore();
@@ -31,9 +34,14 @@ export const LoginPage = () => {
 			password: data.password,
 		});
 		localStorage.setItem("token", response.data.token);
+
 		if (response.data.isVendor) {
-			setIsVendor(true)
-		} else {setIsVendor(false)}
+			setIsVendor(true);
+		} else {
+			setIsVendor(false);
+		}
+
+		navigate("/");
 		// note: add logic to remember me
 		reset();
 	};

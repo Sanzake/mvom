@@ -31,6 +31,8 @@ export const CartPage = () => {
 	const { mutateAsync: changeQuantity } = useChangeQuantity();
 	const { mutateAsync: createOrder } = useCreateOrder();
 
+	const isLogined = !!localStorage.getItem("token")
+
 	if (isLoading) return <p>Loading</p>;
 	if (error) return <p>ERROR!</p>;
 
@@ -41,6 +43,8 @@ export const CartPage = () => {
 			total + currentItem.product.price * currentItem.quantity,
 		0,
 	);
+
+	if (!isLogined) return (<Typography variant="h6">You must login first!!!</Typography>)
 
 	return (
 		<Box>
