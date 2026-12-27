@@ -30,8 +30,10 @@ export const CartPage = () => {
 	const { cart, isLoading, error } = useGetCart();
 	const { mutateAsync: changeQuantity } = useChangeQuantity();
 	const { mutateAsync: createOrder } = useCreateOrder();
-
+	
 	const isLogined = !!localStorage.getItem("token")
+	if (!isLogined) return (<Typography variant="h6">You must login first!!!</Typography>)
+
 
 	if (isLoading) return <p>Loading</p>;
 	if (error) return <p>ERROR!</p>;
@@ -44,7 +46,6 @@ export const CartPage = () => {
 		0,
 	);
 
-	if (!isLogined) return (<Typography variant="h6">You must login first!!!</Typography>)
 
 	return (
 		<Box>

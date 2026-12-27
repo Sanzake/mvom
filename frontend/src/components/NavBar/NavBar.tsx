@@ -13,7 +13,7 @@ export const NavBar = () => {
   return (
     <AppBar position="sticky">
       <Toolbar variant="dense">
-        <Typography component={Link} to={"/"}>MVOM</Typography>
+        <Typography variant="h5" component={Link} to={"/"} sx={navBarButton}>MVOM</Typography>
         <Box sx={buttonContainer}>
           <Button component={Link} to={"/"} sx={navBarButton}>Home</Button>
           <Button component={Link} to={"/cart"} sx={navBarButton}>Cart</Button>
