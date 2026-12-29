@@ -63,6 +63,7 @@ export const CartPage = () => {
 							{cartItems.length} items
 						</Typography>
 					</Box>
+					{/* note: datagrid */}
 					<Table>
 						<TableHead>
 							<TableRow>

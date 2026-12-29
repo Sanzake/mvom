@@ -4,15 +4,15 @@ import type { GetTagsResBody } from "../../../shared/types/tag/getTags.type";
 import { AppError } from "../config/appError.config";
 import tagService from "../service/tag.service";
 
-const logRouter = Router();
+const tagRouter = Router();
 
-logRouter.get("/", async (_req: Request, res: Response<GetTagsResBody>) => {
+tagRouter.get("/", async (_req: Request, res: Response<GetTagsResBody>) => {
 	const tags = await tagService.getAll();
 
 	res.json({ tags });
 });
 
-logRouter.post("/", async (req: Request<CreateTagReqBody>, res: Response) => {
+tagRouter.post("/", async (req: Request<CreateTagReqBody>, res: Response) => {
 	if (!req.body.tagName) {
 		throw new AppError("Error! There is no tag name requested!", 404);
 	}
@@ -22,4 +22,4 @@ logRouter.post("/", async (req: Request<CreateTagReqBody>, res: Response) => {
 	res.sendStatus(201);
 });
 
-export default logRouter;
+export default tagRouter;

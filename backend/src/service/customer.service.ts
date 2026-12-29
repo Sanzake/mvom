@@ -16,8 +16,13 @@ const create = (user: User): Promise<Customer> =>
 		cart: {},
 	});
 
+const updateCustomer = (customerId: number, newName: string, newEmail: string) => {
+	customerRepository.update({id: customerId}, {name: newName, email: newEmail})	
+}
+
 export default {
 	getAllCustomers,
 	getCustomerById,
 	create,
+	updateCustomer
 };

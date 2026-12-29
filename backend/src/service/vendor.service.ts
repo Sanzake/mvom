@@ -13,4 +13,8 @@ const create = (user: User): Promise<InsertResult> =>
 		user: user,
 	});
 
-export default { getById, create };
+const updateVendor = (vendorId: number, newName: string, newEmail: string) => {
+	vendorRepository.update({id: vendorId}, {name: newName, email: newEmail})	
+}
+
+export default { getById, create, updateVendor };

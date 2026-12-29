@@ -21,7 +21,7 @@ export const AuthPage = () => {
                         <Typography variant="h6">Your trusted marketplace</Typography>
 
                         <Box sx={{ borderBottom: 1, borderColor: "divider"}}>
-                            <TabList aria-label="TabsExample" onChange={handleChange} centered>
+                            <TabList aria-label="authTabs" onChange={handleChange} centered>
                                 <Tab label="Login" value="1" />
                                 <Tab label="Sign Up" value="2" />
                             </TabList>

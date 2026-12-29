@@ -30,4 +30,8 @@ const getUserById = (id: number): Promise<User | null> =>
 		order: { customer: { cart: { cartItems: { createdAt: "ASC" } } } },
 	});
 
-export default { create, getUserByEmail, getUserById };
+const updateUser = (userId: number, newName: string, newEmail: string) => {
+	userRepository.update({id: userId}, {name: newName, email: newEmail})	
+}
+
+export default { create, getUserByEmail, getUserById, updateUser };

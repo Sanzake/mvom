@@ -6,10 +6,12 @@ export const navBarButton: SxProps<Theme> = {
 };
 
 export const authButton: SxProps<Theme> = {
-	color: "white",
+	color: "primary.main",
 	border: "solid 0.5px",
+	backgroundColor: "white"
 };
 
 export const buttonContainer: SxProps<Theme> = {
 	marginLeft: "auto",
+	display:"flex"
 };
