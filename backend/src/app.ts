@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 import { AppDataSource } from "./data-source";
 import { errorHandler } from "./middlewares/errorHandler.middleware";
+import addressRouter from "./routes/address.route";
 import authRouter from "./routes/auth.route";
 import cartRouter from "./routes/cart.route";
 import categoryRouter from "./routes/category.route";
@@ -29,6 +30,7 @@ const main = async () => {
 	app.use("/cart", cartRouter);
 	app.use("/order", orderRouter);
 	app.use("/user", userRouter);
+	app.use("/address", addressRouter);
 
 	app.use(errorHandler);
 	app.listen(port, () => console.log("Server listening on 8765..."));

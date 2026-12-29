@@ -26,7 +26,12 @@ const getUserByEmail = (email: string): Promise<User | null> => {
 const getUserById = (id: number): Promise<User | null> =>
 	userRepository.findOne({
 		where: { id },
-		relations: { customer: { cart: { cartItems: { product: {vendor: true} } } } },
+		relations: { 
+			customer: { 
+				cart: { cartItems: { product: {vendor: true} } }, 
+				addresses: true 
+			} 
+		},
 		order: { customer: { cart: { cartItems: { createdAt: "ASC" } } } },
 	});
 

@@ -10,7 +10,7 @@ export const createAddressBodySchema: JSONSchemaType<CreateAddressReqBody> = {
 				country: { type: "string", minLength: 4, maxLength: 50 },
 				city: { type: "string", minLength: 4, maxLength: 50 },
 				street: { type: "string", minLength: 4, maxLength: 50 },
-				building: { type: "string", minLength: 4, maxLength: 50 },
+				building: { type: "string", minLength: 1, maxLength: 50 },
 			},
 			required: ["country", "city", "street", "building"],
 		},

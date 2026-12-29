@@ -38,6 +38,7 @@ const getAddressesByCustomer = (customer: Customer): Promise<Address[]> =>
 	addressRepository.find({
 		where: { owner: { id: customer.id } },
 		relations: { owner: true },
+		order: { createdAt: "ASC" },
 	});
 
 export default {

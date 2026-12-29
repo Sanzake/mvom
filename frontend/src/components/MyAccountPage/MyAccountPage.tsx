@@ -1,20 +1,9 @@
-import { yupResolver } from "@hookform/resolvers/yup";
 import { TabContext, TabList, TabPanel } from "@mui/lab";
-import {
-	Box,
-	Button,
-	Card,
-	Stack,
-	Tab,
-	TextField,
-	Typography,
-} from "@mui/material";
-import { isAxiosError } from "axios";
+import { Box, Stack, Tab, Typography } from "@mui/material";
 import { type SyntheticEvent, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { AddressesTab } from "./components/AddressesTab/AddressesTab";
+import { ProfileTab } from "./components/ProfileTab/ProfileTab";
 import { useGetUserQuery } from "./hooks/useGetUser.query";
-import { useUpdateUserMutation } from "./hooks/useUpdateUser.mutation";
-import { type userForm, userSchema } from "./myAccountPage.config";
 
 export const MyAccountPage = () => {
 	const [value, setValue] = useState("1");
@@ -23,28 +12,6 @@ export const MyAccountPage = () => {
 
 	const handleChange = (_event: SyntheticEvent, newValue: string) => {
 		setValue(newValue);
-	};
-
-	const usersValues = { name: user?.name ?? "", email: user?.email ?? "" };
-
-	const { handleSubmit, control } = useForm<userForm>({
-		resolver: yupResolver(userSchema),
-		values: usersValues,
-	});
-
-	const { mutateAsync: updateUser } = useUpdateUserMutation();
-
-	const onSubmit = async (data: userForm) => {
-		try {
-			await updateUser({newName: data.name, newEmail: data.email})
-			alert("User updated!");
-		} catch (error) {
-			if (isAxiosError(error)) {
-				alert(`Something went wrong, ${error.response?.data}`);
-			} else {
-				alert("Something went wrong");
-			}
-		}
 	};
 
 	if (isLoading) return <p>Loading</p>;
@@ -75,51 +42,10 @@ export const MyAccountPage = () => {
 							</Box>
 
 							<TabPanel value="1">
-								<Box>
-									<Card>
-										<Typography variant="h4">My Account</Typography>
-										<Typography variant="h6">name - {user?.name}</Typography>
-										<Typography variant="body1">
-											email - {user?.email}
-										</Typography>
-										<Stack spacing={4}>
-											<Controller
-												control={control}
-												name="name"
-												render={({ field, fieldState }) => (
-													<TextField
-														{...field}
-														label="Name"
-														error={!!fieldState.error}
-														helperText={fieldState.error?.message}
-													/>
-												)}
-											/>
-
-											<Controller
-												control={control}
-												name="email"
-												render={({ field, fieldState }) => (
-													<TextField
-														{...field}
-														label="Email"
-														error={!!fieldState.error}
-														helperText={fieldState.error?.message}
-													/>
-												)}
-											/>
-											<Button
-												variant="contained"
-												onClick={handleSubmit(onSubmit)}
-											>
-												Save Changes
-											</Button>
-										</Stack>
-									</Card>
-								</Box>
+								<ProfileTab user={user} />
 							</TabPanel>
 							<TabPanel value="2">
-								<Box>asdd</Box>
+								<AddressesTab />
 							</TabPanel>
 							<TabPanel value="3">
 								<Box>asddd</Box>
