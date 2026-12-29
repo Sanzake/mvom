@@ -29,7 +29,8 @@ const getUserById = (id: number): Promise<User | null> =>
 		relations: { 
 			customer: { 
 				cart: { cartItems: { product: {vendor: true} } }, 
-				addresses: true 
+				addresses: true, 
+				orders: {orderItems: {product: true}}
 			} 
 		},
 		order: { customer: { cart: { cartItems: { createdAt: "ASC" } } } },

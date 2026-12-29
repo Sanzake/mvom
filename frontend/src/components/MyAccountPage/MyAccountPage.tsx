@@ -2,6 +2,7 @@ import { TabContext, TabList, TabPanel } from "@mui/lab";
 import { Box, Stack, Tab, Typography } from "@mui/material";
 import { type SyntheticEvent, useState } from "react";
 import { AddressesTab } from "./components/AddressesTab/AddressesTab";
+import { OrdersTab } from "./components/OrdersTab/OrdersTab";
 import { ProfileTab } from "./components/ProfileTab/ProfileTab";
 import { useGetUserQuery } from "./hooks/useGetUser.query";
 
@@ -48,7 +49,7 @@ export const MyAccountPage = () => {
 								<AddressesTab />
 							</TabPanel>
 							<TabPanel value="3">
-								<Box>asddd</Box>
+								<OrdersTab orders={user?.customer?.orders}/>
 							</TabPanel>
 						</TabContext>
 					</Box>
