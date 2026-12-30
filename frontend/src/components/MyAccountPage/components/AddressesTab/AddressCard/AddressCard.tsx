@@ -1,9 +1,10 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Box, Button, Card, Stack, TextField, Typography } from "@mui/material";
+import { Box, Button, Card, Stack, TextField } from "@mui/material";
 import type { FC } from "react";
 import { Controller, useForm } from "react-hook-form";
 import type { CreateAddressBody } from "../../../../../../../shared/types/address/createAddressBody.type";
 import { addressSchema } from "../AddressesTab";
+import styles from "./addressCard.style"
 
 type Props = {
 	address: CreateAddressBody
@@ -25,8 +26,7 @@ export const AddressCard: FC<Props> = ({ address, onSubmit }) => {
 
 	return (
 		<Box>
-			<Card>
-				<Typography variant="h6">Address</Typography>
+			<Card sx={styles.addressCard}>
 				<Stack spacing={4} direction={"row"}>
 					<Controller
 						control={control}

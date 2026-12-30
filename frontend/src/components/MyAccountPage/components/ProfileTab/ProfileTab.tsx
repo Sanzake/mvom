@@ -6,6 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import type { User } from "../../../../../../shared/types/user/user.type";
 import { useUpdateUserMutation } from "../../hooks/useUpdateUser.mutation";
 import { type userForm, userSchema } from "../../myAccountPage.config";
+import styles from "./profileTab.style"
 
 type Props = {
 	user: User | undefined;
@@ -35,9 +36,11 @@ export const ProfileTab: FC<Props> = ({ user }) => {
 	return (
 		<Box>
 			<Card>
-				<Typography variant="h6">Name - {user?.name}</Typography>
-				<Typography variant="body1">Email - {user?.email}</Typography>
-				<Stack spacing={4}>
+				<Box sx={styles.tabHeader}>
+					<Typography variant="h6">Name - {user?.name}</Typography>
+					<Typography variant="body1">Email - {user?.email}</Typography>
+				</Box>
+				<Stack spacing={4} sx={styles.mainContent}>
 					<Controller
 						control={control}
 						name="name"

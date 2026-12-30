@@ -5,6 +5,7 @@ import { AddressesTab } from "./components/AddressesTab/AddressesTab";
 import { OrdersTab } from "./components/OrdersTab/OrdersTab";
 import { ProfileTab } from "./components/ProfileTab/ProfileTab";
 import { useGetUserQuery } from "./hooks/useGetUser.query";
+import styles from "./myAccount.style"
 
 export const MyAccountPage = () => {
 	const [value, setValue] = useState("1");
@@ -20,13 +21,13 @@ export const MyAccountPage = () => {
 
 	return (
 		<Box>
-			<Box>
+			<Box sx={styles.pageHeader}>
 				<Typography variant="h3">My Account</Typography>
 				<Typography variant="h6">
 					Manage your profile {user?.role === "customer" && ", addresses and orders"}
 				</Typography>
 			</Box>
-			<Box>
+			<Box sx={styles.tabsHolder}>
 				<Stack direction={"row"}>
 					<Box>
 						<TabContext value={value}>

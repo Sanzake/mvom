@@ -1,8 +1,9 @@
-import { Box, Card, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { isAxiosError } from "axios";
 import { object, string } from "yup";
 import type { CreateAddressBody } from "../../../../../../shared/types/address/createAddressBody.type";
 import { AddressCard } from "./AddressCard/AddressCard";
+import styles from "./addressesTab.style";
 import { defaultAddress } from "./addressTab.config";
 import { useCreateAddressMutation } from "./hooks/useCreateAddress.mutation";
 import { useGetAddressesQuery } from "./hooks/useGetAddresses.query";
@@ -69,7 +70,8 @@ export const AddressesTab = () => {
 
 	return (
 		<Box>
-			<Box>
+			<Box sx={styles.cardHolder}>
+				<Typography variant="h6">My Addresses</Typography>
 				{addresses.map((address) => (
 					<AddressCard
 						address={address}
@@ -78,15 +80,13 @@ export const AddressesTab = () => {
 					/>
 				))}
 			</Box>
-			<Box>
-				<Card>
-					<Typography variant="h6">Add new address</Typography>
+			<Box sx={styles.cardHolder}>
+				<Typography variant="h6">Add new address</Typography>
 
-					<AddressCard
-						address={defaultAddress}
-						onSubmit={onSubmitCreateAddress}
-					/>
-				</Card>
+				<AddressCard
+					address={defaultAddress}
+					onSubmit={onSubmitCreateAddress}
+				/>
 			</Box>
 		</Box>
 	);

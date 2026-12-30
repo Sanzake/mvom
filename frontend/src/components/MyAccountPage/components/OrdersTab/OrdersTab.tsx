@@ -1,6 +1,7 @@
 import { Box, Card, Typography } from "@mui/material";
 import type { FC } from "react";
 import type { Order } from "../../../../../../shared/types/order/order.type";
+import styles from "./ordersTab.style"
 
 type Props = {
 	orders: Order[] | undefined;
@@ -9,9 +10,9 @@ type Props = {
 export const OrdersTab: FC<Props> = ({ orders }) => {
 	if (!orders) return <p>No orders</p>;
 	return (
-		<Box>
+		<Box sx={styles.cardHolder}>
 			{orders.map((order) => (
-				<Card key={order.id}>
+				<Card key={order.id} sx={styles.card}>
                     <Typography variant="h5">Order #{order.id}</Typography>
                     <Typography variant="body2">{new Date(order.createdAt).toLocaleDateString()}</Typography>
                     <Typography variant="h6">Order Status - {order.status}</Typography>
