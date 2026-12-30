@@ -23,7 +23,7 @@ export const MyAccountPage = () => {
 			<Box>
 				<Typography variant="h3">My Account</Typography>
 				<Typography variant="h6">
-					Manage your profile, addresses and orders
+					Manage your profile {user?.role === "customer" && ", addresses and orders"}
 				</Typography>
 			</Box>
 			<Box>
@@ -37,8 +37,8 @@ export const MyAccountPage = () => {
 									centered
 								>
 									<Tab label="Profile" value="1" />
-									<Tab label="Addresses" value="2" />
-									<Tab label="Orders" value="3" />
+									{user?.role === "customer" && <Tab label="Addresses" value="2" />}
+									{user?.role === "customer" && <Tab label="Orders" value="3" />}
 								</TabList>
 							</Box>
 

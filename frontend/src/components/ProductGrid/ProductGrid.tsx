@@ -8,8 +8,15 @@ import {
 } from "@mui/material";
 import type { FC } from "react";
 import type { Product } from "../../../../shared/types/product/product.type";
+import { useGetUserQuery } from "../MyAccountPage/hooks/useGetUser.query";
 import { useAddToCart } from "./hooks/useAddToCart.mutation";
-import { addItemButton, card, cardContent, productCardWrapper, tags } from "./productGrid.style";
+import {
+	addItemButton,
+	card,
+	cardContent,
+	productCardWrapper,
+	tags,
+} from "./productGrid.style";
 
 type Props = {
 	products: Product[];
@@ -18,10 +25,15 @@ type Props = {
 export const ProductGrid: FC<Props> = ({ products }) => {
 	const { mutateAsync: addToCart } = useAddToCart();
 
-	const isLogined = !!localStorage.getItem("token")
+	const isLogined = !!localStorage.getItem("token");
+
+	const { data: user, isLoading, error } = useGetUserQuery();
+
+	if (error) return <p>{error.message}</p>;
+	if (isLoading) return <p>Loading</p>;
 
 	const handleAddToCart = (productId: number) => {
-		addToCart({productId, quantity: 1})
+		addToCart({ productId, quantity: 1 });
 	};
 
 	return (
@@ -48,15 +60,17 @@ export const ProductGrid: FC<Props> = ({ products }) => {
 									</Typography>
 								))}
 							</Box>
-							{isLogined && <Button
-								variant="contained"
-								onClick={() => handleAddToCart(product.id)}
-								color="secondary"
-								size="large"
-								sx={addItemButton}
-							>
-								Add to cart
-							</Button>}
+							{isLogined && user?.role === "customer" && (
+								<Button
+									variant="contained"
+									onClick={() => handleAddToCart(product.id)}
+									color="secondary"
+									size="large"
+									sx={addItemButton}
+								>
+									Add to cart
+								</Button>
+							)}
 						</CardContent>
 					</Card>
 				))

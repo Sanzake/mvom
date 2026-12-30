@@ -1,34 +1,60 @@
-import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material"
-import { Link, useLocation, useNavigate } from "react-router"
-import { authButton, buttonContainer, navBarButton } from "./navBar.style"
+import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material";
+import { Link, useLocation, useNavigate } from "react-router";
+import { useGetUserQuery } from "../MyAccountPage/hooks/useGetUser.query";
+import styles from "./navBar.style";
 
 export const NavBar = () => {
-  const isLogined = !!localStorage.getItem("token")
-  const navigate = useNavigate()
-  const { pathname } = useLocation();
+	const isLogined = !!localStorage.getItem("token");
+	const navigate = useNavigate();
+	const { pathname } = useLocation();
+	const { data: user, isLoading, error } = useGetUserQuery();
 
-  const handleLogout = () => {
-    localStorage.removeItem("token")
-    navigate("/auth")
-  }
-  return (
-    <AppBar position="sticky">
-      <Toolbar variant="dense">
-        <Typography variant="h5" component={Link} to={"/"} sx={navBarButton}>MVOM</Typography>
-        <Box sx={buttonContainer}>
-          <Button component={Link} to={"/"} sx={navBarButton}>Home</Button>
-          <Button component={Link} to={"/cart"} sx={navBarButton}>Cart</Button>
+  if (isLoading) return <p>Loading</p>
+  if (error) return <p>{error.message}</p>
 
-          {isLogined ? (
-            pathname === "/account" ? (<Button sx={authButton} onClick={handleLogout}>Logout</Button>
-          ) : (
-            <Button sx={authButton} component={Link} to={"/account"}>My Account</Button >
-          )
-          ) : ( 
-            <Button component={Link} to={"/auth"} sx={authButton}>Login</Button>)}
-          
-        </Box>
-      </Toolbar>
-  </AppBar>
-  )
-}
+	const handleLogout = () => {
+		localStorage.removeItem("token");
+		navigate("/auth");
+	};
+
+	return (
+		<AppBar position="sticky">
+			<Toolbar variant="dense" sx={styles.navBarContainer}>
+				<Typography
+					variant="h5"
+					component={Link}
+					to={"/"}
+					sx={styles.navBarButton}
+				>
+					MVOM
+				</Typography>
+				<Box sx={styles.buttonContainer}>
+					<Button component={Link} to={"/"} sx={styles.navBarButton}>
+						Home
+					</Button>
+					{user?.role === "customer" && <Button component={Link} to={"/cart"} sx={styles.navBarButton}>
+						Cart
+					</Button>}
+				</Box>
+
+				<Box sx={styles.authButtonsContainer}>
+					{isLogined ? (
+						pathname === "/account" ? (
+							<Button sx={styles.authButton} onClick={handleLogout}>
+								Logout
+							</Button>
+						) : (
+							<Button sx={styles.authButton} component={Link} to={"/account"}>
+								My Account
+							</Button>
+						)
+					) : (
+						<Button component={Link} to={"/auth"} sx={styles.authButton}>
+							Login
+						</Button>
+					)}
+				</Box>
+			</Toolbar>
+		</AppBar>
+	);
+};

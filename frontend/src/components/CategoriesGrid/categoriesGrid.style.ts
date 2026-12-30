@@ -33,6 +33,7 @@ export const cardHover: SystemStyleObject<Theme> = {
 
 export const currentCard: SystemStyleObject<Theme> = {
 	borderColor: "secondary.main",
+	boxShadow: 20,
 };
 
 export const categoryText: CSSProperties = {

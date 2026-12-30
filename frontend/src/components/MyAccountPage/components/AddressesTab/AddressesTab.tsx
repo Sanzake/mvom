@@ -64,7 +64,7 @@ export const AddressesTab = () => {
 	};
 
 	if (isLoading) return <p>Loading</p>;
-	if (error) return <p>error</p>;
+	if (error) return <p>{error.message}</p>;
 	if (!addresses) return <p>Addresses not found</p>;
 
 	return (

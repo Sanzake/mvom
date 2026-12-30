@@ -1,17 +1,38 @@
 import type { SxProps, Theme } from "@mui/material";
 
-export const navBarButton: SxProps<Theme> = {
+const navBarContainer: SxProps<Theme> = {
+	display: "grid",
+	gridTemplateColumns: "1fr auto 1fr",
+	alignItems: "center",
+	width: "100%",
+};
+
+const navBarButton: SxProps<Theme> = {
 	color: "white",
 	textDecoration: "none",
 };
 
-export const authButton: SxProps<Theme> = {
+const authButton: SxProps<Theme> = {
 	color: "primary.main",
 	border: "solid 0.5px",
-	backgroundColor: "white"
+	backgroundColor: "white",
 };
 
-export const buttonContainer: SxProps<Theme> = {
-	marginLeft: "auto",
-	display:"flex"
+const buttonContainer: SxProps<Theme> = {
+	gridColumn: 2,
+	display: "flex",
+};
+
+const authButtonsContainer: SxProps<Theme> = {
+	gridColumn: 3,
+	display: "flex",
+	justifySelf: "end",
+};
+
+export default {
+	navBarContainer,
+	authButtonsContainer,
+	navBarButton,
+	authButton,
+	buttonContainer,
 };
