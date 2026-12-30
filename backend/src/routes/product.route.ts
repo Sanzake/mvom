@@ -10,13 +10,13 @@ import type {
 import type { Product } from "../../../shared/types/product/product.type";
 import type { ProductIdReqParams } from "../../../shared/types/product/productIdReqParams.type";
 import type { UpdateProductReqBody } from "../../../shared/types/product/updateProduct.type";
-import type { Vendor } from "../../../shared/types/vendor/vendor.type";
 import { AppError } from "../config/appError.config";
 import { validate } from "../middlewares/validate.middleware";
 import { validateVendor } from "../middlewares/validateVendor.middleware";
 import { updateProductBodySchema } from "../schemas/product.validation";
 import productService from "../service/product.service";
-import vendorService from "../service/vendor.service";
+import userService from "../service/user.service";
+import { verifyToken } from "../utils/token.util";
 import reviewRouter from "./review.route";
 
 const productRouter = Router();
@@ -78,12 +78,18 @@ productRouter.post(
 		req: Request<unknown, unknown, CreateProductReqBody>,
 		res: Response,
 	) => {
-		const vendorId = req.body.product.vendorId;
-		const vendor: Vendor | null = await vendorService.getById(vendorId);
+		const token = req.headers.authorization;
+		if (!token) throw new AppError("Authorization header required", 401);
+
+		const { userId } = verifyToken(token.slice(7));
+
+		const user = await userService.getUserById(userId);
+		const vendor = user?.vendor;
+
 		const product = req.body.product;
 
-		if (vendor === null) {
-			throw new AppError("Invalid vendor ID", 404);
+		if (!vendor) {
+			throw new AppError("Vendor not found!", 404);
 		}
 
 		await productService.create(product, vendor);

@@ -4,7 +4,7 @@ import type { Vendor } from "../../../shared/types/vendor/vendor.type";
 import vendorRepository from "../repository/vendor.repository";
 
 const getById = (vendorId: number): Promise<Vendor | null> =>
-	vendorRepository.findOne({ where: { id: vendorId } });
+	vendorRepository.findOne({ where: { id: vendorId }, relations: {products: true} });
 
 const create = (user: User): Promise<InsertResult> =>
 	vendorRepository.insert({

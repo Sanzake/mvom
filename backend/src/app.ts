@@ -11,6 +11,7 @@ import orderRouter from "./routes/order.router";
 import productRouter from "./routes/product.route";
 import tagRouter from "./routes/tag.route";
 import userRouter from "./routes/user.route";
+import vendorRouter from "./routes/vendor.route";
 
 const app = express();
 const port = 8765;
@@ -31,6 +32,7 @@ const main = async () => {
 	app.use("/order", orderRouter);
 	app.use("/user", userRouter);
 	app.use("/address", addressRouter);
+	app.use("/vendor", vendorRouter);
 
 	app.use(errorHandler);
 	app.listen(port, () => console.log("Server listening on 8765..."));

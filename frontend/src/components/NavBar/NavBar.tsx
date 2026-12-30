@@ -35,6 +35,9 @@ export const NavBar = () => {
 					{user?.role === "customer" && <Button component={Link} to={"/cart"} sx={styles.navBarButton}>
 						Cart
 					</Button>}
+					{user?.role === "vendor" && <Button component={Link} to={"/vendor"} sx={styles.navBarButton}>
+						Vendor center
+					</Button>}
 				</Box>
 
 				<Box sx={styles.authButtonsContainer}>

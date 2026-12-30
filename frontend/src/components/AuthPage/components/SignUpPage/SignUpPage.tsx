@@ -28,7 +28,6 @@ export const SignUpPage: FC<Props> = ({navigateToLogin}) => {
 
 	const { mutateAsync: registerUser } = useCreateUser();
 
-
 	const onSubmit = async (data: SignUpForm) => {
 		try {
 			await registerUser({

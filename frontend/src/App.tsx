@@ -8,6 +8,7 @@ import { CartPage } from "./components/CartPage/CartPage";
 import { HomePage } from "./components/HomePage/HomePage";
 import { MyAccountPage } from "./components/MyAccountPage/MyAccountPage";
 import { NavBar } from "./components/NavBar/NavBar";
+import { VendorPage } from "./components/VendorPage/VendorPage";
 
 const theme = createTheme({
 	palette: {
@@ -31,6 +32,7 @@ const App = () => {
 					<Route path="/" element={<HomePage />} />
 					<Route path="/cart" element={<CartPage />} />
 					<Route path="/account" element={<MyAccountPage />} />
+					<Route path="/vendor" element={<VendorPage />} />
 				</Routes>
 			</ThemeProvider>
 		</div>

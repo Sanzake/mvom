@@ -9,5 +9,3 @@ export enum ProductCategory {
 	Books = "Books",
 	Sports = "Sports"
 }
-
-// note: something went wrong with enums, tsconfig -> 'erasableSyntaxOnly' is enabled.

@@ -30,8 +30,9 @@ const getUserById = (id: number): Promise<User | null> =>
 			customer: { 
 				cart: { cartItems: { product: {vendor: true} } }, 
 				addresses: true, 
-				orders: {orderItems: {product: true}}
-			} 
+				orders: {orderItems: {product: true}},
+			} ,
+			vendor: true
 		},
 		order: { customer: { cart: { cartItems: { createdAt: "ASC" } } } },
 	});
