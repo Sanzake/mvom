@@ -16,11 +16,14 @@ export class OrderItem {
 
 	@ManyToOne(
 		() => Order,
-		(order) => order.orderItems
+		(order) => order.orderItems,
 	)
 	order: Order;
 
-	@ManyToOne(() => Product)
+	@ManyToOne(
+		() => Product,
+		(product) => product.orderItems,
+	)
 	product: Product;
 
 	@Column({ default: 1 })

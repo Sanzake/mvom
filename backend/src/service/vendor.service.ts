@@ -4,7 +4,10 @@ import type { Vendor } from "../../../shared/types/vendor/vendor.type";
 import vendorRepository from "../repository/vendor.repository";
 
 const getById = (vendorId: number): Promise<Vendor | null> =>
-	vendorRepository.findOne({ where: { id: vendorId }, relations: {products: true} });
+	vendorRepository.findOne({
+		where: { id: vendorId },
+		relations: { products: { orderItems: { product: true, order: true } } },
+	});
 
 const create = (user: User): Promise<InsertResult> =>
 	vendorRepository.insert({
@@ -14,7 +17,7 @@ const create = (user: User): Promise<InsertResult> =>
 	});
 
 const updateVendor = (vendorId: number, newName: string, newEmail: string) => {
-	vendorRepository.update({id: vendorId}, {name: newName, email: newEmail})	
-}
+	vendorRepository.update({ id: vendorId }, { name: newName, email: newEmail });
+};
 
 export default { getById, create, updateVendor };

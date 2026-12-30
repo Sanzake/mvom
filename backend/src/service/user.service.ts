@@ -26,19 +26,19 @@ const getUserByEmail = (email: string): Promise<User | null> => {
 const getUserById = (id: number): Promise<User | null> =>
 	userRepository.findOne({
 		where: { id },
-		relations: { 
-			customer: { 
-				cart: { cartItems: { product: {vendor: true} } }, 
-				addresses: true, 
-				orders: {orderItems: {product: true}},
-			} ,
-			vendor: true
+		relations: {
+			customer: {
+				cart: { cartItems: { product: { vendor: true } } },
+				addresses: true,
+				orders: { orderItems: { product: true } },
+			},
+			vendor: true,
 		},
 		order: { customer: { cart: { cartItems: { createdAt: "ASC" } } } },
 	});
 
 const updateUser = (userId: number, newName: string, newEmail: string) => {
-	userRepository.update({id: userId}, {name: newName, email: newEmail})	
-}
+	userRepository.update({ id: userId }, { name: newName, email: newEmail });
+};
 
 export default { create, getUserByEmail, getUserById, updateUser };

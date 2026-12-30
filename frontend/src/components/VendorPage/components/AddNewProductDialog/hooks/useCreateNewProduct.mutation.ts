@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
-import type { AddProductForm } from "../VendorPage";
-import { getVendorQueryKey } from "./useGetVendor.query";
+import { getVendorQueryKey } from "../../../hooks/useGetVendor.query";
+import type { AddProductForm } from "../addNewProductDialog.config";
 
 const createNewProductLink = "http://localhost:8765/product";
 

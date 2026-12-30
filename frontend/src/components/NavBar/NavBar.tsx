@@ -7,7 +7,7 @@ export const NavBar = () => {
 	const isLogined = !!localStorage.getItem("token");
 	const navigate = useNavigate();
 	const { pathname } = useLocation();
-	const { data: user, isLoading, error } = useGetUserQuery();
+	const { data: user, isLoading, error } = useGetUserQuery(isLogined);
 
   if (isLoading) return <p>Loading</p>
   if (error) return <p>{error.message}</p>

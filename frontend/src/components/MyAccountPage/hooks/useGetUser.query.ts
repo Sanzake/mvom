@@ -15,8 +15,9 @@ const getUser = async () =>
 		})
 	).data.user;
 
-export const useGetUserQuery = () =>
+export const useGetUserQuery = (enabled = true) =>
 	useQuery<User>({
 		queryKey: getUserQueryKey(),
 		queryFn: getUser,
+		enabled,
 	});
