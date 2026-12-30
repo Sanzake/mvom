@@ -27,7 +27,7 @@ export const ProductGrid: FC<Props> = ({ products }) => {
 
 	const isLogined = !!localStorage.getItem("token");
 
-	const { data: user, isLoading, error } = useGetUserQuery();
+	const { data: user, isLoading, error } = useGetUserQuery(isLogined);
 
 	if (error) return <p>{error.message}</p>;
 	if (isLoading) return <p>Loading</p>;

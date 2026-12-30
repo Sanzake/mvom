@@ -1,6 +1,7 @@
 import { Box, Card, Typography } from "@mui/material";
 import { type FC, useMemo } from "react";
 import type { Vendor } from "../../../../../../shared/types/vendor/vendor.type";
+import styles from "./dasboard.style"
 
 type Props = {
 	vendor: Vendor;
@@ -37,18 +38,18 @@ export const Dashboard: FC<Props> = ({ vendor }) => {
 
 	
 	return (
-		<Box>
-			<Card>
-				<Typography variant="body1">{vendor.products.length}</Typography>
-				<Typography variant="h6">Total Products</Typography>
+		<Box sx={styles.dashboardCardsHolder}>
+			<Card sx={styles.dashboardCard}>
+				<Typography variant="h6">{vendor.products.length}</Typography>
+				<Typography variant="body1">Total Products</Typography>
 			</Card>
-			<Card>
-				<Typography variant="body1">$ {revenueTotal}</Typography>
-				<Typography variant="h6">Total Revenue</Typography>
+			<Card sx={styles.dashboardCard}>
+				<Typography variant="h6">$ {revenueTotal}</Typography>
+				<Typography variant="body1">Total Revenue</Typography>
 			</Card>
-			<Card>
-				<Typography variant="body1">{ordersTotal}</Typography>
-				<Typography variant="h6">Total Orders</Typography>
+			<Card sx={styles.dashboardCard}>
+				<Typography variant="h6">{ordersTotal}</Typography>
+				<Typography variant="body1">Total Orders</Typography>
 			</Card>
 		</Box>
 	);
